@@ -1,0 +1,47 @@
+project:
+  name: BatteryProject
+  description: NASA 锂电池老化数据集 PySpark 全流程分析与建模项目（本地存储版，不使用 HDFS）
+
+spark:
+  app_name: BatteryProject
+  # 本地单机全核运行；如需限制核数可改为 local[4]
+  master: local[*]
+  driver_memory: 4g
+  shuffle_partitions: 16
+  # 强制使用本地文件系统，防止服务器存在 Hadoop 配置时误连 HDFS
+  local_fs_only: true
+  log_level: WARN
+
+paths:
+  # 支持相对路径（相对于 BatteryProject 根目录）或服务器绝对路径
+  raw_dataset_dir: data/bronze/NASA Battery Dataset/cleaned_dataset
+  silver_dir: data/silver
+  gold_dir: data/gold
+  outputs_dir: outputs
+  logs_dir: logs
+
+run_mode:
+  # true = 抽样调试模式（仅跑 4 块经典电池，快速联调）；false = 全量模式（全部 34 块电池）
+  debug_mode: true
+  debug_batteries:
+    - B0005
+    - B0006
+    - B0007
+    - B0018
+
+cleaning:
+  # 课程与数据集统一业务口径
+  rated_capacity_ah: 2.0
+  eol_soh_threshold: 0.70
+  capacity_min_ah: 0.50
+  capacity_max_ah: 2.05
+  # 阻抗合理范围过滤（剔除负值及拟合发散的极大异常值）
+  re_min_ohm: 0.001
+  re_max_ohm: 1.0
+  rct_min_ohm: 0.001
+  rct_max_ohm: 1.0
+
+modeling:
+  random_seed: 42
+  # 建议按电池划分训练/测试集，防止同一块电池循环泄漏
+  test_battery_ratio: 0.25
