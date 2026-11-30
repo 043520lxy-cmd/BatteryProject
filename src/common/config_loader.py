@@ -17,8 +17,13 @@ def resolve_path(path_str: Union[str, Path], base_dir: Path = PROJECT_ROOT) -> P
 
 
 def to_local_uri(path: Union[str, Path]) -> str:
-    """将本地路径转为 file:// URI，避免 Spark 在有 Hadoop 配置的服务器上误连 HDFS。"""
-    return Path(path).resolve().as_uri()
+    """将本地路径转为 Hadoop/Spark 兼容的 file:/// 路径。
+
+    注意：不能使用 Path.as_uri()，因为它会把空格编码成 %20，
+    而 Hadoop Path 会将 %20 当作字面字符查找，导致含空格目录报 PATH_NOT_FOUND。
+    """
+    posix_path = Path(path).resolve().as_posix().lstrip("/")
+    return f"file:///{posix_path}"
 
 
 def load_config(config_path: Union[str, Path] = "config/config.yaml") -> Dict[str, Any]:
