@@ -10,6 +10,8 @@ venv/
 # Spark & Data (保留 .gitkeep，不追踪大数据与中间表)
 data/bronze/*
 !data/bronze/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
 data/silver/*
 !data/silver/.gitkeep
 data/gold/*
