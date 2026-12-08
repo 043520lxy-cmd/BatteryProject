@@ -6,15 +6,16 @@ spark:
   app_name: BatteryProject
   # 本地单机全核运行；如需限制核数可改为 local[4]
   master: local[*]
-  driver_memory: 4g
+  driver_memory: 2g
   shuffle_partitions: 16
   # 强制使用本地文件系统，防止服务器存在 Hadoop 配置时误连 HDFS
   local_fs_only: true
-  log_level: WARN
+  log_level: ERROR
 
 paths:
   # 支持相对路径（相对于 BatteryProject 根目录）或服务器绝对路径
   raw_dataset_dir: data/bronze/NASA Battery Dataset/cleaned_dataset
+  processed_dir: data/processed
   silver_dir: data/silver
   gold_dir: data/gold
   outputs_dir: outputs
